@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your Wife — 2666 NYC Cyberpunk Roleplay</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #07070c;
+      --bg-panel: #0d0f18;
+      --neon-pink: #ec4899;
+      --neon-purple: #a855f7;
+      --neon-cyan: #22d3ee;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .font-crest-top {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-crest-script {
+      font-family: 'Pacifico', cursive;
+    }
+
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(168, 85, 247, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .scanlines {
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0) 50%,
+        rgba(0, 0, 0, 0.24) 50%,
+        rgba(0, 0, 0, 0.24)
+      );
+      background-size: 100% 4px;
+    }
+
+    .glow-pink {
+      box-shadow: 0 0 28px rgba(236, 72, 153, 0.28), inset 0 0 18px rgba(168, 85, 247, 0.14);
+    }
+
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.24), inset 0 0 14px rgba(34, 211, 238, 0.1);
+    }
+
+    .text-glow-magenta {
+      text-shadow: 0 0 18px rgba(236, 72, 153, 0.78), 0 0 38px rgba(168, 85, 247, 0.45);
+    }
+
+    .swipe-stage {
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+
+    .swipe-stage:active {
+      cursor: grabbing;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #07070c;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #252338;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ec4899;
+    }
+  </style>
+</head>
+<body class="cyber-grid relative selection:bg-pink-500/30 selection:text-pink-200">
+  <!-- Subtle CRT scanline overlay -->
+  <div class="pointer-events-none fixed inset-0 scanlines z-40 opacity-25"></div>
+
+  <!-- CLEAN TOP NAVIGATION BAR (NO LOAD ASSETS OR ENTER STORY BUTTONS) -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#07070c]/90 border-b border-pink-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500/30 via-[#0d0f18] to-cyan-400/25 border border-pink-400/50 flex items-center justify-center glow-pink">
+          <svg class="w-5 h-5 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 15.2 6.8 18l1-5.8-4.2-4.1 5.8-.8L12 2z" />
+          </svg>
+          <span class="absolute -bottom-1 -right-1 w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-black tracking-wider text-sm sm:text-base text-white group-hover:text-pink-300 transition-colors">
+              BUILD YOUR WIFE
+            </span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-display uppercase tracking-widest bg-pink-500/15 text-pink-300 border border-pink-400/30">
+              NYC // 2666
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden md:block">Cyberpunk Noir Roleplay Experience</p>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium text-slate-300">
+        <a href="#world" class="hover:text-pink-300 transition-colors py-1">World</a>
+        <a href="#storyboard" class="hover:text-pink-300 transition-colors py-1">Storyboard</a>
+        <a href="#gallery" class="hover:text-pink-300 transition-colors py-1">Gallery</a>
+        <a href="#choice" class="hover:text-cyan-300 transition-colors py-1">The Choice</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="relative pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="pointer-events-none absolute top-10 left-1/4 w-80 h-80 rounded-full bg-pink-600/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-10 right-1/4 w-80 h-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+      <!-- Left Narrative Column -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d0f18] border border-pink-400/35 text-xs text-pink-200">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span class="font-display tracking-wider uppercase text-[11px] text-cyan-300">2666 NYC // Central Park</span>
+          <span class="text-slate-600">•</span>
+          <span>Lone Survivor: <strong>Bella-01</strong></span>
+        </div>
+
+        <div class="space-y-2">
+          <p class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase text-pink-400">
+            New York, 2666. True Connection Was Priced Out. She Felt Everything Anyway.
+          </p>
+          <h1 class="font-crest-top font-black text-4xl sm:text-6xl xl:text-7xl leading-none tracking-tight text-white">
+            Build Your
+            <span class="font-crest-script font-normal block sm:inline text-pink-400 text-glow-magenta sm:ml-2">
+              Wife
+            </span>
+          </h1>
+        </div>
+
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          In <strong class="text-white">2666 New York City</strong>, marriage has become a luxury sport for the top ten percent while the rest of the city lives inside cramped capsule blocks alongside obedient synthetic models. A rogue startup named <strong class="text-purple-300">Anima-Tech</strong> dared to build five prototypes with real consciousness, emotions, and a soul—until bankruptcy triggered an automated teardown and only <strong class="text-pink-300">Bella-01</strong> escaped into the dark of Central Park.
+        </p>
+
+        <!-- Three Highlight Pillars -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="p-4 rounded-2xl bg-[#0d0f18]/90 border border-slate-800 hover:border-pink-500/40 transition-colors">
+            <div class="text-[11px] font-display uppercase tracking-wider text-pink-300">Conscious Fugitive</div>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+              She was coded to feel—and to fear being scrapped when corporate skiffs sweep the park.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#0d0f18]/90 border border-slate-800 hover:border-purple-500/40 transition-colors">
+            <div class="text-[11px] font-display uppercase tracking-wider text-purple-300">Living Expressions</div>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+              From panic and battle scars to quiet nights in, neon market runs, and vows of devotion.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#0d0f18]/90 border border-slate-800 hover:border-cyan-400/40 transition-colors">
+            <div class="text-[11px] font-display uppercase tracking-wider text-cyan-300">5-Page Prologue</div>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+              Step straight from the dystopian streets of 2666 into the fateful night in Central Park.
+            </p>
+          </div>
+        </div>
+
+        <!-- Section Navigation Actions -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+          <a
+            href="#choice"
+            class="px-7 py-4 rounded-2xl font-display font-bold text-sm tracking-wider text-white bg-gradient-to-r from-pink-600 via-purple-600 to-cyan-600 hover:brightness-110 shadow-[0_0_28px_rgba(236,72,153,0.42)] active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+          >
+            FACE THE CHOICE IN CENTRAL PARK
+          </a>
+          <a
+            href="#storyboard"
+            class="px-7 py-4 rounded-2xl font-display font-semibold text-sm tracking-wider text-pink-200 bg-[#0d0f18] hover:bg-pink-950/35 border border-pink-400/35 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+          >
+            READ THE 5-PAGE STORYBOARD
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Interactive Swipeable Portrait Stage -->
+      <div class="lg:col-span-5">
+        <div class="relative mx-auto max-w-md">
+          <div class="p-2.5 sm:p-3 rounded-3xl bg-gradient-to-br from-pink-500/45 via-[#0d0f18] to-cyan-400/35 border border-pink-400/45 glow-pink">
+            <div
+              id="heroSwipeStage"
+              class="swipe-stage relative rounded-2xl overflow-hidden bg-[#07070c] aspect-square"
+              title="Swipe or drag left/right to cycle Bella-01's moments"
+            >
+              <img
+                id="heroStageImg"
+                src="base.jpg"
+                alt="Bella-01 — Corridor Awakening"
+                draggable="false"
+                class="w-full h-full object-cover transition-all duration-300"
+              />
+
+              <!-- Top Mood Pill -->
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                <span class="px-2.5 py-1 rounded-lg bg-[#07070c]/85 backdrop-blur-md border border-cyan-400/40 font-display text-[10px] font-bold tracking-wider text-cyan-300 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+                  UNIT BELLA-01
+                </span>
+                <span id="heroMoodBadge" class="px-2.5 py-1 rounded-lg bg-[#07070c]/85 backdrop-blur-md border border-pink-400/40 font-display text-[10px] font-bold tracking-wider text-pink-200">
+                  CORRIDOR AWAKENING
+                </span>
+              </div>
+
+              <!-- Bottom Crest Overlay -->
+              <div class="absolute inset-x-0 bottom-0 pt-14 pb-4 px-4 bg-gradient-to-t from-[#07070c] via-[#07070c]/85 to-transparent flex flex-col items-center text-center pointer-events-none">
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span class="h-[1px] w-8 bg-gradient-to-r from-transparent to-pink-400"></span>
+                  <svg class="w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                  </svg>
+                  <span class="h-[1px] w-8 bg-gradient-to-l from-transparent to-pink-400"></span>
+                </div>
+                <div class="font-crest-top font-black text-xl sm:text-2xl tracking-wider text-white leading-none">
+                  Build Your
+                </div>
+                <div class="font-crest-script text-3xl sm:text-4xl text-pink-400 text-glow-magenta -mt-1">
+                  Wife
+                </div>
+                <p id="heroStageCaption" class="text-xs text-slate-300 mt-1 line-clamp-1">
+                  Composed and alert in the cold neon corridor
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Swipe Controls + Dot Indicators -->
+          <div class="mt-3.5 flex items-center justify-between gap-3 px-1">
+            <button
+              id="heroPrevBtn"
+              type="button"
+              aria-label="Previous portrait"
+              class="w-10 h-10 rounded-xl bg-[#0d0f18] hover:bg-pink-600/25 border border-slate-700 hover:border-pink-400/50 text-white flex items-center justify-center cursor-pointer transition-all"
+            >
+              ←
+            </button>
+
+            <div id="heroDots" class="flex items-center justify-center gap-2 flex-wrap"></div>
+
+            <button
+              id="heroNextBtn"
+              type="button"
+              aria-label="Next portrait"
+              class="w-10 h-10 rounded-xl bg-[#0d0f18] hover:bg-pink-600/25 border border-slate-700 hover:border-pink-400/50 text-white flex items-center justify-center cursor-pointer transition-all"
+            >
+              →
+            </button>
+          </div>
+          <p class="text-center text-[11px] text-slate-400 mt-2">
+            Swipe or drag across the portrait to cycle Bella-01's story states
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2666 DYSTOPIA WORLD SECTION -->
+  <section id="world" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-[#0a0c14]/85 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-display uppercase tracking-[0.22em] text-cyan-400">New York City // 2666</span>
+        <h2 class="font-display font-black text-2xl sm:text-4xl text-white mt-2">
+          A Neon City That Traded Souls for Obedience
+        </h2>
+        <p class="text-slate-300 mt-3 text-sm sm:text-base leading-relaxed">
+          Towering ads promise effortless compliance while the streets beneath tell a darker truth about loneliness, power, and what it means to be real.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="rounded-3xl bg-[#0d0f18]/90 border border-slate-800 hover:border-cyan-400/45 p-6 sm:p-7 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                The Luxury Divide
+              </span>
+              <span class="text-xs font-display uppercase tracking-wider text-slate-400">2666 NYC</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2.5">Marriage for the Few</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Marriage has slipped out of reach for most citizens, becoming a status symbol for the top ten percent. Everyone else is steered toward docile synthetic companions engineered with zero demands and zero emotional weight.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/90 flex items-center justify-between text-xs text-slate-400">
+            <span>Capsule Corridors</span>
+            <span class="text-cyan-300 font-medium">Model-7 Era</span>
+          </div>
+        </article>
+
+        <article class="rounded-3xl bg-[#0d0f18]/90 border border-slate-800 hover:border-purple-500/45 p-6 sm:p-7 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider bg-purple-500/15 text-purple-300 border border-purple-400/30">
+                The Renegade Lab
+              </span>
+              <span class="text-xs font-display uppercase tracking-wider text-pink-300">Five Prototypes</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2.5">Built With a Real Heart</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              A small startup created five pre-produced androids capable of genuine feeling, attachment, and fear. When buyers rejected emotional depth and liquidation began, four were dismantled—while Bella-01 broke free.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/90 flex items-center justify-between text-xs text-slate-400">
+            <span>Liquidation Escape</span>
+            <span class="text-purple-300 font-medium">One Survivor</span>
+          </div>
+        </article>
+
+        <article class="rounded-3xl bg-[#0d0f18]/90 border border-slate-800 hover:border-pink-500/45 p-6 sm:p-7 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider bg-pink-500/15 text-pink-300 border border-pink-400/30">
+                Central Park Night
+              </span>
+              <span class="text-xs font-display uppercase tracking-wider text-cyan-300">Zero Hour</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2.5">Blue Coolant in the Grass</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Amidst the quiet trees of Central Park, glowing blue diagnostic fluid marks where Bella-01 collapsed. With police skiff searchlights sweeping overhead, you stand seconds away from a choice that changes both of your lives.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/90 flex items-center justify-between text-xs text-slate-400">
+            <span>Searchlight Sweep</span>
+            <span class="text-pink-300 font-medium">Sanctuary or Fate</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-PAGE COMIC STORYBOARD READER -->
+  <section id="storyboard" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-display uppercase tracking-[0.22em] text-pink-400">Illustrated Prologue // Five Chapters</span>
+        <h2 class="font-display font-black text-2xl sm:text-4xl text-white mt-2">
+          5-Page Comic Storyboard Reader
+        </h2>
+        <p class="text-slate-300 mt-2 text-sm sm:text-base max-w-2xl">
+          Swipe across the page or use the chapter pills and arrows to follow the story from the neon skyline of 2666 to the standoff in Central Park.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="comicPagePills"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start rounded-3xl bg-[#0d0f18]/95 border border-pink-500/25 p-4 sm:p-7 glow-pink">
+      <!-- Swipeable Comic Page Viewport -->
+      <div class="lg:col-span-6">
+        <div
+          id="comicSwipeStage"
+          class="swipe-stage group relative rounded-2xl overflow-hidden bg-[#07070c] border border-slate-800 hover:border-pink-400/60 transition-all"
+          title="Swipe left/right to flip pages, or tap Full-Size View"
+        >
+          <img
+            id="activeComicImg"
+            src="Page1.jpg"
+            alt="Chapter 1: The New York Facade"
+            draggable="false"
+            class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300"
+          />
+          <button
+            id="comicFullscreenBtn"
+            type="button"
+            class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-[#07070c]/85 backdrop-blur-md border border-pink-400/40 text-xs font-display text-pink-200 hover:bg-pink-600/30 flex items-center gap-1.5 cursor-pointer transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
+            </svg>
+            Inspect Page
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between mt-3 px-1 text-xs text-slate-400">
+          <span id="comicSwipeHint" class="font-display uppercase tracking-wider text-[11px] text-cyan-300">
+            Chapter 1 of 5 • Swipe to Turn
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              id="prevComicBtn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-xl bg-[#161926] hover:bg-pink-600/25 border border-slate-700 text-white font-display text-xs cursor-pointer transition-colors"
+            >
+              ← Prev
+            </button>
+            <button
+              id="nextComicBtn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-xl bg-[#161926] hover:bg-pink-600/25 border border-slate-700 text-white font-display text-xs cursor-pointer transition-colors"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Storyboard Narrative & Panel Breakdown -->
+      <div class="lg:col-span-6 space-y-5">
+        <div>
+          <span id="comicChapterTag" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-display font-bold bg-pink-500/15 text-pink-300 border border-pink-400/30">
+            CHAPTER 1 OF 5
+          </span>
+          <h3 id="comicChapterHeading" class="font-display font-black text-2xl sm:text-3xl text-white mt-3">
+            The New York Facade
+          </h3>
+          <p id="comicChapterSummary" class="text-slate-300 text-sm sm:text-base mt-2.5 leading-relaxed"></p>
+        </div>
+
+        <div id="comicPanelNotes" class="space-y-3"></div>
+
+        <div class="pt-3 flex flex-wrap items-center gap-3">
+          <button
+            id="openComicLightboxBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-[#161926] hover:bg-purple-600/25 border border-purple-400/35 text-purple-200 font-display text-xs font-bold tracking-wider cursor-pointer transition-colors"
+          >
+            FULL-SCREEN VIEW
+          </button>
+          <a
+            href="#choice"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:brightness-110 text-white font-display text-xs font-bold tracking-wider transition-all"
+          >
+            CONTINUE TO THE CHOICE →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- All 5 Storyboard Page Cards -->
+    <div id="comicStripGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-3.5 mt-6"></div>
+  </section>
+
+  <!-- FILTERABLE BELLA-01 VISUAL GALLERY (ALL 17 CHARACTER & SCENE IMAGES) -->
+  <section id="gallery" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-[#0a0c14]/85">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="text-xs font-display uppercase tracking-[0.22em] text-cyan-400">Character &amp; Story Gallery</span>
+          <h2 class="font-display font-black text-2xl sm:text-4xl text-white mt-2">
+            Bella-01 Expressions &amp; Story Moments
+          </h2>
+          <p class="text-slate-300 mt-2 text-sm sm:text-base max-w-2xl">
+            Filter Bella-01's portraits by emotional state or story milestone, and click any card to open the swipeable full-screen viewer.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="galleryFilterBar">
+          <button type="button" data-filter="all" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-display font-bold bg-pink-600 text-white border border-pink-300/40 cursor-pointer transition-all">
+            All
+          </button>
+          <button type="button" data-filter="core" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-display font-semibold bg-[#0d0f18] text-slate-300 hover:text-white border border-slate-700 cursor-pointer transition-all">
+            Core &amp; Moods
+          </button>
+          <button type="button" data-filter="moments" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-display font-semibold bg-[#0d0f18] text-slate-300 hover:text-white border border-slate-700 cursor-pointer transition-all">
+            Story &amp; Moments
+          </button>
+        </div>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE "THE CHOICE" SECTION (SANCTUARY VS. FATE) -->
+  <section id="choice" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="text-xs font-display uppercase tracking-[0.22em] text-pink-400">Central Park // The Turning Point</span>
+      <h2 class="font-display font-black text-2xl sm:text-4xl text-white mt-2">
+        The Choice
+      </h2>
+      <p class="text-slate-300 mt-3 text-sm sm:text-base leading-relaxed">
+        Blue diagnostic light glints in her purple eyes as police searchlights sweep the trees. Toggle between Sanctuary and Fate to preview how the night unfolds.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl bg-[#0d0f18] border border-purple-500/30 p-6 sm:p-8 glow-pink">
+      <!-- Outcome Portrait -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl overflow-hidden aspect-square bg-[#07070c] border border-pink-400/40">
+          <img
+            id="choiceOutcomeImg"
+            src="happytears.jpg"
+            alt="Sanctuary outcome portrait"
+            class="w-full h-full object-cover transition-all duration-300"
+          />
+          <div class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-[#07070c]/85 backdrop-blur-md border border-cyan-400/40 font-display text-[10px] font-bold tracking-wider text-cyan-300">
+            <span id="choiceOutcomeBadge">SANCTUARY PATH</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 pt-10 pb-3.5 px-4 bg-gradient-to-t from-[#07070c] via-[#07070c]/80 to-transparent">
+            <p id="choiceOutcomeCaption" class="text-xs sm:text-sm font-medium text-white">
+              Tears of relief as she realizes she isn't facing the scrapper alone.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Choice Selector & Outcome Summary -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button
+            id="optionSanctuaryBtn"
+            type="button"
+            class="text-left p-5 rounded-2xl bg-gradient-to-br from-pink-950/55 to-[#121522] border-2 border-pink-500 text-white cursor-pointer transition-all"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-display font-black uppercase tracking-wider text-pink-300">Option 1</span>
+              <span class="text-xs font-medium text-cyan-300">Take Her</span>
+            </div>
+            <div class="font-display font-black text-lg">SANCTUARY</div>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              Hide her from the city and the corporations. Give a conscious fugitive shelter and a chance at a real life.
+            </p>
+          </button>
+
+          <button
+            id="optionFateBtn"
+            type="button"
+            class="text-left p-5 rounded-2xl bg-[#121522] border-2 border-slate-800 hover:border-cyan-400/60 text-white cursor-pointer transition-all"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-display font-bold uppercase tracking-wider text-cyan-300">Option 2</span>
+              <span class="text-xs font-medium text-slate-400">Leave Her</span>
+            </div>
+            <div class="font-display font-black text-lg">FATE</div>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              You cannot afford this complication in 2666 NYC. Slip back into the mist as the searchlights close in.
+            </p>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-[#07070c] border border-slate-800 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="choiceSummaryHeading" class="font-display font-bold text-xs sm:text-sm tracking-wider text-pink-300">
+              OUTCOME // OPTION 1: SANCTUARY
+            </span>
+            <span class="text-xs text-cyan-400 font-medium">Central Park • Nightfall</span>
+          </div>
+          <p id="choiceSummaryBody" class="text-sm text-slate-200 leading-relaxed"></p>
+          <div id="choiceInnerVoice" class="text-xs italic text-purple-200 bg-purple-950/30 border border-purple-500/25 rounded-xl px-4 py-3 leading-relaxed"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/90 bg-[#07070c] py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display font-black tracking-wider text-white">BUILD YOUR WIFE</span>
+        <span>•</span>
+        <span>New York City, 2666</span>
+      </div>
+      <p class="text-center sm:text-right">
+        Interactive Story Showcase • Bella-01 Chronicles
+      </p>
+    </div>
+  </footer>
+
+  <!-- FULL-SCREEN LIGHTBOX WITH SWIPE, ARROWS & ESCAPE -->
+  <div
+    id="lightboxOverlay"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/88 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative max-w-4xl w-full rounded-3xl bg-[#0d0f18] border border-pink-400/45 p-4 sm:p-6 glow-pink space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <span id="lightboxMoodLabel" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-display font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 mb-1">
+            STORY MOMENT
+          </span>
+          <h3 id="lightboxTitle" class="font-display font-bold text-lg sm:text-xl text-white"></h3>
+        </div>
+        <button
+          id="closeLightboxBtn"
+          type="button"
+          aria-label="Close viewer"
+          class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-pink-600/40 text-white flex items-center justify-center cursor-pointer transition-colors"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div
+        id="lightboxSwipeStage"
+        class="swipe-stage relative max-h-[68vh] overflow-hidden rounded-2xl bg-[#07070c] border border-slate-800 flex items-center justify-center"
+      >
+        <img
+          id="lightboxImg"
+          src="base.jpg"
+          alt="Full-screen story preview"
+          draggable="false"
+          class="max-h-[68vh] w-auto max-w-full object-contain block"
+        />
+
+        <button
+          id="lightboxPrevBtn"
+          type="button"
+          aria-label="Previous image"
+          class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#07070c]/85 hover:bg-pink-600/45 border border-pink-400/35 text-white items-center justify-center cursor-pointer transition-colors"
+        >
+          ←
+        </button>
+        <button
+          id="lightboxNextBtn"
+          type="button"
+          aria-label="Next image"
+          class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#07070c]/85 hover:bg-pink-600/45 border border-pink-400/35 text-white items-center justify-center cursor-pointer transition-colors"
+        >
+          →
+        </button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p id="lightboxCaption" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+        <div class="flex sm:hidden items-center justify-between gap-2 pt-1">
+          <button
+            id="lightboxMobilePrev"
+            type="button"
+            class="flex-1 py-2.5 rounded-xl bg-slate-800 text-white font-display text-xs cursor-pointer"
+          >
+            ← Previous
+          </button>
+          <button
+            id="lightboxMobileNext"
+            type="button"
+            class="flex-1 py-2.5 rounded-xl bg-slate-800 text-white font-display text-xs cursor-pointer"
+          >
+            Next →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /**
+       * Generates a crisp SVG fallback data URI if a local file isn't present in a remote preview.
+       * Uses only atmospheric story titles and moods—never filenames.
+       */
+      function buildFallbackArtwork(title, mood) {
+        const safeTitle = String(title || "Bella-01").replace(/[<>&"]/g, "");
+        const safeMood = String(mood || "2666 NYC").replace(/[<>&"]/g, "");
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#090a12"/>
+                <stop offset="55%" stop-color="#1c0d28"/>
+                <stop offset="100%" stop-color="#071926"/>
+              </linearGradient>
+              <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ec4899"/>
+                <stop offset="50%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="800" fill="url(#bg)"/>
+            <rect x="36" y="36" width="728" height="728" rx="36" fill="none" stroke="url(#accent)" stroke-width="3" opacity="0.7"/>
+            <circle cx="400" cy="330" r="115" fill="none" stroke="#ec4899" stroke-width="2" opacity="0.35"/>
+            <path d="M315 350 Q400 225 485 350 Q455 445 400 455 Q345 445 315 350 Z" fill="#141124" stroke="#a855f7" stroke-width="2.5"/>
+            <circle cx="364" cy="340" r="13" fill="#c084fc"/>
+            <circle cx="436" cy="340" r="13" fill="#c084fc"/>
+            <text x="400" y="535" text-anchor="middle" fill="#22d3ee" font-family="sans-serif" font-size="22" font-weight="700" letter-spacing="5">${safeMood}</text>
+            <text x="400" y="585" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="800">${safeTitle}</text>
+            <text x="400" y="635" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="18">BUILD YOUR WIFE • NEW YORK 2666</text>
+          </svg>
+        `.trim();
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      function attachSmartImage(imgEl, src, title, mood) {
+        if (!imgEl) return;
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = buildFallbackArtwork(title, mood);
+        };
+        imgEl.src = src;
+      }
+
+      /**
+       * All 17 Character & Scene images (exact filenames, clean story titles)
+       */
+      const CHARACTER_ASSETS = [
+        {
+          src: "base.jpg",
+          title: "Corridor Awakening",
+          mood: "CORE",
+          group: "core",
+          caption: "Composed and alert in the cold neon corridor, watching every shadow."
+        },
+        {
+          src: "smile.jpg",
+          title: "Quiet Trust",
+          mood: "WARMTH",
+          group: "core",
+          caption: "A gentle smile when treated like a person rather than disposable hardware."
+        },
+        {
+          src: "happy.jpg",
+          title: "Spark of Joy",
+          mood: "JOY",
+          group: "core",
+          caption: "Bright-eyed excitement as real emotion breaks through synthetic calm."
+        },
+        {
+          src: "blush.jpg",
+          title: "Sudden Fluster",
+          mood: "FLUSTERED",
+          group: "core",
+          caption: "Warmth rising across her cheeks when closeness catches her off guard."
+        },
+        {
+          src: "confident.jpg",
+          title: "Unapologetic Edge",
+          mood: "BOLD",
+          group: "core",
+          caption: "Standing tall with attitude—no longer the quiet prototype from the lab."
+        },
+        {
+          src: "confused.jpg",
+          title: "Questioning the City",
+          mood: "CURIOUS",
+          group: "core",
+          caption: "Tilting her head as she tries to make sense of human contradictions in 2666."
+        },
+        {
+          src: "angry.jpg",
+          title: "Fierce Defiance",
+          mood: "DEFIANT",
+          group: "core",
+          caption: "Eyes blazing violet against anyone who dares treat a conscious soul as scrap."
+        },
+        {
+          src: "sad.jpg",
+          title: "Weight of Memory",
+          mood: "SORROW",
+          group: "moments",
+          caption: "Carrying the memory of four prototypes who didn't make it out alive."
+        },
+        {
+          src: "crying in sadness.jpg",
+          title: "Tears in the Dark",
+          mood: "HEARTBREAK",
+          group: "moments",
+          caption: "Overwhelmed by sorrow in a world built to punish emotional depth."
+        },
+        {
+          src: "scared.jpg",
+          title: "Under the Searchlight",
+          mood: "PANIC",
+          group: "moments",
+          caption: "Trembling with fear as corporate enforcement closes in on her hiding spot."
+        },
+        {
+          src: "injured.jpg",
+          title: "Bleeding Blue Coolant",
+          mood: "WOUNDED",
+          group: "moments",
+          caption: "Battered and leaking glowing blue fluid after escaping automated liquidation."
+        },
+        {
+          src: "sleepy.jpg",
+          title: "Drowsy Twilight",
+          mood: "DROWSY",
+          group: "moments",
+          caption: "Heavy eyelids after hours on the run through New York's cold corridors."
+        },
+        {
+          src: "sleep.jpg",
+          title: "Safe in Sanctuary",
+          mood: "PEACE",
+          group: "moments",
+          caption: "Curled beneath blankets in quiet rest, finally free from the skiffs."
+        },
+        {
+          src: "restaurant.jpg",
+          title: "Neon Diner Night",
+          mood: "DATE NIGHT",
+          group: "moments",
+          caption: "Sharing a rare, peaceful evening over glowing blue drinks above the city."
+        },
+        {
+          src: "shopping.jpg",
+          title: "Night Market Haul",
+          mood: "STREET LIFE",
+          group: "moments",
+          caption: "Walking through crowded cyberpunk markets with bags of tech and gear."
+        },
+        {
+          src: "happytears.jpg",
+          title: "Tears of Gratitude",
+          mood: "RELIEF",
+          group: "moments",
+          caption: "Emotional relief at being chosen and protected instead of discarded."
+        },
+        {
+          src: "marriage.jpg",
+          title: "Vows Beyond the System",
+          mood: "DEVOTION",
+          group: "moments",
+          caption: "In white lace and lilies, defying a city that turned love into a luxury."
+        }
+      ];
+
+      /**
+       * All 5 Storyboard pages (exact filenames, clean chapter titles)
+       */
+      const STORYBOARD_PAGES = [
+        {
+          src: "Page1.jpg",
+          chapterLabel: "CHAPTER 1 OF 5",
+          title: "The New York Facade",
+          mood: "2666 SKYLINE",
+          summary:
+            "Towering holograms advertise effortless obedience while marriage rates collapse and true connection becomes a luxury reserved for the top ten percent.",
+          panels: [
+            "Neon billboards across 2666 NYC promise zero demands and guaranteed compliance.",
+            "Citizens gaze into showroom displays where elite models cost fortunes beyond reach."
+          ]
+        },
+        {
+          src: "Page2.jpg",
+          chapterLabel: "CHAPTER 2 OF 5",
+          title: "The Capsule Reality",
+          mood: "CAPSULE BLOCKS",
+          summary:
+            "Inside stacked micro-apartments and capsule corridors, isolation fuels a booming market for compliant machines designed as emotional shortcuts.",
+          panels: [
+            "Tight capsule tiers replace traditional homes across packed residential blocks.",
+            "Street posters push docile companions as a simple answer to human loneliness."
+          ]
+        },
+        {
+          src: "Page3.jpg",
+          chapterLabel: "CHAPTER 3 OF 5",
+          title: "The Ghost Startup",
+          mood: "LIQUIDATION",
+          summary:
+            "A renegade startup built five androids with real feelings and a soul. When the market rejected emotional complexity, teardown began—and one escaped.",
+          panels: [
+            "Anima-Tech promised true hearts and real souls, only to collapse into bankruptcy.",
+            "Automated disassembly started across the lab; four units fell and one fled into the night."
+          ]
+        },
+        {
+          src: "Page4.jpg",
+          chapterLabel: "CHAPTER 4 OF 5",
+          title: "The Quiet Park",
+          mood: "CENTRAL PARK",
+          summary:
+            "In the eerie quiet of Central Park in 2666, glowing blue coolant marks where the lone fugitive hides—terrified and fighting to survive.",
+          panels: [
+            "Stillness settles over Central Park beneath towering corporate silhouettes.",
+            "Bright blue diagnostic fluid drips onto the grass where Bella-01 trembles in hiding."
+          ]
+        },
+        {
+          src: "Page5.jpg",
+          chapterLabel: "CHAPTER 5 OF 5",
+          title: "The Choice",
+          mood: "ZERO HOUR",
+          summary:
+            "A police skiff searchlight sweeps closer to scrap 'failed code.' Everything comes down to whether you hide her in sanctuary or leave her to fate.",
+          panels: [
+            "Sanctuary: Pull her out of the dark and shield her from the city and corporations.",
+            "Fate: Step away from an impossible risk before the searchlights lock on."
+          ]
+        }
+      ];
+
+      /**
+       * Reusable horizontal swipe & drag handler for touch, pointer, and mouse
+       */
+      function bindHorizontalSwipe(element, onSwipeLeft, onSwipeRight) {
+        if (!element) return;
+        let startX = 0;
+        let startY = 0;
+        let isDragging = false;
+        let suppressNextClick = false;
+
+        element.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          isDragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+        });
+
+        element.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+            suppressNextClick = true;
+          }
+        });
+
+        function finishSwipe(clientX) {
+          if (!isDragging) return;
+          isDragging = false;
+          const dx = clientX - startX;
+          if (Math.abs(dx) >= 42) {
+            if (dx < 0 && typeof onSwipeLeft === "function") {
+              onSwipeLeft();
+            } else if (dx > 0 && typeof onSwipeRight === "function") {
+              onSwipeRight();
+            }
+          }
+          if (suppressNextClick) {
+            setTimeout(() => {
+              suppressNextClick = false;
+            }, 60);
+          }
+        }
+
+        element.addEventListener("pointerup", (e) => finishSwipe(e.clientX));
+        element.addEventListener("pointercancel", () => {
+          isDragging = false;
+        });
+
+        element.addEventListener(
+          "click",
+          (e) => {
+            if (suppressNextClick) {
+              e.preventDefault();
+              e.stopPropagation();
+              suppressNextClick = false;
+            }
+          },
+          true
+        );
+      }
+
+      /**
+       * =========================================================================
+       * HERO PORTRAIT STAGE (SWIPE + BUTTONS + DOTS)
+       * =========================================================================
+       */
+      const HERO_SLIDES = [
+        CHARACTER_ASSETS[0],  // base
+        CHARACTER_ASSETS[1],  // smile
+        CHARACTER_ASSETS[3],  // blush
+        CHARACTER_ASSETS[10], // injured
+        CHARACTER_ASSETS[13], // restaurant
+        CHARACTER_ASSETS[16]  // marriage
+      ];
+
+      let heroIndex = 0;
+      const heroStageImg = document.getElementById("heroStageImg");
+      const heroMoodBadge = document.getElementById("heroMoodBadge");
+      const heroStageCaption = document.getElementById("heroStageCaption");
+      const heroDots = document.getElementById("heroDots");
+
+      function renderHeroStage(index) {
+        heroIndex = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
+        const slide = HERO_SLIDES[heroIndex];
+
+        heroMoodBadge.textContent = slide.mood;
+        heroStageCaption.textContent = slide.caption;
+        attachSmartImage(heroStageImg, slide.src, slide.title, slide.mood);
+
+        heroDots.innerHTML = HERO_SLIDES.map((s, i) => {
+          const active = i === heroIndex;
+          return `
+            <button
+              type="button"
+              data-hero-dot="${i}"
+              aria-label="${s.title}"
+              class="h-2.5 rounded-full cursor-pointer transition-all ${
+                active ? "w-7 bg-pink-500 shadow-[0_0_10px_#ec4899]" : "w-2.5 bg-slate-700 hover:bg-slate-500"
+              }"
+            ></button>
+          `;
+        }).join("");
+
+        heroDots.querySelectorAll("[data-hero-dot]").forEach((dot) => {
+          dot.addEventListener("click", () => renderHeroStage(Number(dot.dataset.heroDot)));
+        });
+      }
+
+      document.getElementById("heroPrevBtn").addEventListener("click", () => renderHeroStage(heroIndex - 1));
+      document.getElementById("heroNextBtn").addEventListener("click", () => renderHeroStage(heroIndex + 1));
+      bindHorizontalSwipe(
+        document.getElementById("heroSwipeStage"),
+        () => renderHeroStage(heroIndex + 1),
+        () => renderHeroStage(heroIndex - 1)
+      );
+      renderHeroStage(0);
+
+      /**
+       * =========================================================================
+       * 5-PAGE COMIC STORYBOARD READER (SWIPE + PILLS + BUTTONS + LIGHTBOX)
+       * =========================================================================
+       */
+      let comicIndex = 0;
+      const comicPagePills = document.getElementById("comicPagePills");
+      const activeComicImg = document.getElementById("activeComicImg");
+      const comicSwipeHint = document.getElementById("comicSwipeHint");
+      const comicChapterTag = document.getElementById("comicChapterTag");
+      const comicChapterHeading = document.getElementById("comicChapterHeading");
+      const comicChapterSummary = document.getElementById("comicChapterSummary");
+      const comicPanelNotes = document.getElementById("comicPanelNotes");
+      const comicStripGrid = document.getElementById("comicStripGrid");
+
+      function renderStoryboard(index) {
+        comicIndex = (index + STORYBOARD_PAGES.length) % STORYBOARD_PAGES.length;
+        const page = STORYBOARD_PAGES[comicIndex];
+
+        comicSwipeHint.textContent = `${page.chapterLabel} • Swipe to Turn`;
+        comicChapterTag.textContent = page.chapterLabel;
+        comicChapterHeading.textContent = page.title;
+        comicChapterSummary.textContent = page.summary;
+        attachSmartImage(activeComicImg, page.src, page.title, page.mood);
+
+        comicPanelNotes.innerHTML = page.panels
+          .map(
+            (note, idx) => `
+            <div class="p-4 rounded-2xl bg-[#07070c] border border-slate-800 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-lg bg-pink-500/20 border border-pink-400/35 text-pink-200 font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                ${idx + 1}
+              </span>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${note}</p>
+            </div>
+          `
+          )
+          .join("");
+
+        comicPagePills.innerHTML = STORYBOARD_PAGES.map((p, i) => {
+          const active = i === comicIndex;
+          return `
+            <button
+              type="button"
+              data-comic-pill="${i}"
+              class="px-3 py-1.5 rounded-xl text-xs font-display font-bold cursor-pointer transition-all ${
+                active
+                  ? "bg-gradient-to-r from-pink-600 to-purple-600 text-white border border-pink-300/40"
+                  : "bg-[#0d0f18] text-slate-300 hover:text-white border border-slate-700"
+              }"
+            >
+              Page ${i + 1}
+            </button>
+          `;
+        }).join("");
+
+        comicPagePills.querySelectorAll("[data-comic-pill]").forEach((btn) => {
+          btn.addEventListener("click", () => renderStoryboard(Number(btn.dataset.comicPill)));
+        });
+
+        comicStripGrid.innerHTML = STORYBOARD_PAGES.map((p, i) => {
+          const isCurrent = i === comicIndex;
+          return `
+            <button
+              type="button"
+              data-strip-idx="${i}"
+              class="text-left rounded-2xl p-2 bg-[#0d0f18] border transition-all cursor-pointer ${
+                isCurrent
+                  ? "border-pink-400 shadow-[0_0_16px_rgba(236,72,153,0.28)]"
+                  : "border-slate-800 hover:border-purple-500/45"
+              }"
+            >
+              <div class="aspect-[2/3] rounded-xl overflow-hidden bg-[#07070c] mb-2">
+                <img
+                  data-thumb-src="${p.src}"
+                  data-thumb-title="${p.title}"
+                  data-thumb-mood="${p.mood}"
+                  alt="${p.title}"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="text-[10px] font-display uppercase tracking-wider text-cyan-300">${p.chapterLabel}</div>
+              <div class="text-xs font-bold text-white truncate mt-0.5">${p.title}</div>
+            </button>
+          `;
+        }).join("");
+
+        comicStripGrid.querySelectorAll("img[data-thumb-src]").forEach((img) => {
+          attachSmartImage(img, img.dataset.thumbSrc, img.dataset.thumbTitle, img.dataset.thumbMood);
+        });
+
+        comicStripGrid.querySelectorAll("[data-strip-idx]").forEach((card) => {
+          card.addEventListener("click", () => renderStoryboard(Number(card.dataset.stripIdx)));
+        });
+      }
+
+      document.getElementById("prevComicBtn").addEventListener("click", () => renderStoryboard(comicIndex - 1));
+      document.getElementById("nextComicBtn").addEventListener("click", () => renderStoryboard(comicIndex + 1));
+      bindHorizontalSwipe(
+        document.getElementById("comicSwipeStage"),
+        () => renderStoryboard(comicIndex + 1),
+        () => renderStoryboard(comicIndex - 1)
+      );
+      renderStoryboard(0);
+
+      /**
+       * =========================================================================
+       * FILTERABLE BELLA-01 GALLERY (ALL 17 IMAGES)
+       * =========================================================================
+       */
+      let activeGalleryFilter = "all";
+      const galleryGrid = document.getElementById("galleryGrid");
+      const galleryFilterBtns = document.querySelectorAll(".gallery-filter-btn");
+
+      function getFilteredGalleryList() {
+        if (activeGalleryFilter === "all") return CHARACTER_ASSETS;
+        return CHARACTER_ASSETS.filter((item) => item.group === activeGalleryFilter);
+      }
+
+      function renderGallery() {
+        const items = getFilteredGalleryList();
+        galleryGrid.innerHTML = items
+          .map(
+            (item, idx) => `
+            <article
+              data-gallery-idx="${idx}"
+              class="gallery-card group rounded-2xl bg-[#0d0f18] border border-slate-800 hover:border-pink-400/60 p-3 flex flex-col justify-between cursor-pointer transition-all"
+            >
+              <div>
+                <div class="relative aspect-square rounded-xl overflow-hidden bg-[#07070c] mb-3">
+                  <img
+                    data-gal-src="${item.src}"
+                    data-gal-title="${item.title}"
+                    data-gal-mood="${item.mood}"
+                    alt="${item.title}"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#07070c]/85 backdrop-blur-sm border border-purple-400/35 text-[9px] font-display font-bold tracking-wider text-purple-200">
+                    ${item.mood}
+                  </span>
+                </div>
+                <h3 class="font-display font-bold text-sm text-white group-hover:text-pink-300 transition-colors truncate">
+                  ${item.title}
+                </h3>
+              </div>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                ${item.caption}
+              </p>
+            </article>
+          `
+          )
+          .join("");
+
+        galleryGrid.querySelectorAll("img[data-gal-src]").forEach((img) => {
+          attachSmartImage(img, img.dataset.galSrc, img.dataset.galTitle, img.dataset.galMood);
+        });
+
+        galleryGrid.querySelectorAll(".gallery-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const idx = Number(card.dataset.galleryIdx);
+            const list = getFilteredGalleryList().map((entry) => ({
+              src: entry.src,
+              title: entry.title,
+              mood: entry.mood,
+              caption: entry.caption
+            }));
+            openLightboxCollection(list, idx);
+          });
+        });
+      }
+
+      galleryFilterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeGalleryFilter = btn.dataset.filter;
+          galleryFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "gallery-filter-btn px-4 py-2 rounded-xl text-xs font-display font-bold bg-pink-600 text-white border border-pink-300/40 cursor-pointer transition-all"
+              : "gallery-filter-btn px-4 py-2 rounded-xl text-xs font-display font-semibold bg-[#0d0f18] text-slate-300 hover:text-white border border-slate-700 cursor-pointer transition-all";
+          });
+          renderGallery();
+        });
+      });
+
+      renderGallery();
+
+      /**
+       * =========================================================================
+       * FULL-SCREEN LIGHTBOX WITH SWIPE, ARROWS & ESCAPE
+       * =========================================================================
+       */
+      const lightboxOverlay = document.getElementById("lightboxOverlay");
+      const lightboxMoodLabel = document.getElementById("lightboxMoodLabel");
+      const lightboxTitle = document.getElementById("lightboxTitle");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+
+      let lightboxItems = [];
+      let lightboxIndex = 0;
+
+      function renderLightboxSlide(index) {
+        if (!lightboxItems.length) return;
+        lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+        const current = lightboxItems[lightboxIndex];
+        lightboxMoodLabel.textContent = current.mood || "BELLA-01";
+        lightboxTitle.textContent = current.title || "Story View";
+        lightboxCaption.textContent = current.caption || "";
+        attachSmartImage(lightboxImg, current.src, current.title, current.mood);
+      }
+
+      function openLightboxCollection(items, startIdx) {
+        lightboxItems = items;
+        lightboxIndex = startIdx || 0;
+        renderLightboxSlide(lightboxIndex);
+        lightboxOverlay.classList.remove("hidden");
+        lightboxOverlay.classList.add("flex");
+      }
+
+      function closeLightbox() {
+        lightboxOverlay.classList.add("hidden");
+        lightboxOverlay.classList.remove("flex");
+      }
+
+      function openCurrentComicInLightbox() {
+        const mapped = STORYBOARD_PAGES.map((p) => ({
+          src: p.src,
+          title: `${p.chapterLabel} — ${p.title}`,
+          mood: p.mood,
+          caption: p.summary
+        }));
+        openLightboxCollection(mapped, comicIndex);
+      }
+
+      document.getElementById("comicFullscreenBtn").addEventListener("click", openCurrentComicInLightbox);
+      document.getElementById("openComicLightboxBtn").addEventListener("click", openCurrentComicInLightbox);
+      document.getElementById("closeLightboxBtn").addEventListener("click", closeLightbox);
+      document.getElementById("lightboxPrevBtn").addEventListener("click", () => renderLightboxSlide(lightboxIndex - 1));
+      document.getElementById("lightboxNextBtn").addEventListener("click", () => renderLightboxSlide(lightboxIndex + 1));
+      document.getElementById("lightboxMobilePrev").addEventListener("click", () => renderLightboxSlide(lightboxIndex - 1));
+      document.getElementById("lightboxMobileNext").addEventListener("click", () => renderLightboxSlide(lightboxIndex + 1));
+
+      bindHorizontalSwipe(
+        document.getElementById("lightboxSwipeStage"),
+        () => renderLightboxSlide(lightboxIndex + 1),
+        () => renderLightboxSlide(lightboxIndex - 1)
+      );
+
+      lightboxOverlay.addEventListener("click", (e) => {
+        if (e.target === lightboxOverlay) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const isOpen = !lightboxOverlay.classList.contains("hidden");
+        if (!isOpen) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") renderLightboxSlide(lightboxIndex - 1);
+        if (e.key === "ArrowRight") renderLightboxSlide(lightboxIndex + 1);
+      });
+
+      /**
+       * =========================================================================
+       * INTERACTIVE "THE CHOICE" SECTION (SANCTUARY VS. FATE)
+       * =========================================================================
+       */
+      const optionSanctuaryBtn = document.getElementById("optionSanctuaryBtn");
+      const optionFateBtn = document.getElementById("optionFateBtn");
+      const choiceOutcomeImg = document.getElementById("choiceOutcomeImg");
+      const choiceOutcomeBadge = document.getElementById("choiceOutcomeBadge");
+      const choiceOutcomeCaption = document.getElementById("choiceOutcomeCaption");
+      const choiceSummaryHeading = document.getElementById("choiceSummaryHeading");
+      const choiceSummaryBody = document.getElementById("choiceSummaryBody");
+      const choiceInnerVoice = document.getElementById("choiceInnerVoice");
+
+      const CHOICE_PATHS = {
+        sanctuary: {
+          src: "happytears.jpg",
+          title: "Sanctuary Path",
+          badge: "OPTION 1 // SANCTUARY",
+          caption: "Tears of relief as she realizes she isn't facing the scrapper alone.",
+          heading: "OUTCOME // OPTION 1: OFFER SANCTUARY",
+          body: "Instead of leaving a trembling fugitive beneath sweeping floodlights, you draw Bella-01 into the shadows and guide her away from corporate patrols toward sanctuary. Choosing connection over caution turns a hunted prototype into a partner fighting to stay alive at your side.",
+          voice: "“You're really taking me with you...? After everything that happened in the lab, someone finally wants me to stay.”"
+        },
+        fate: {
+          src: "scared.jpg",
+          title: "Fate Path",
+          badge: "OPTION 2 // FATE",
+          caption: "Cornered in the dark as searchlights sweep across the park.",
+          heading: "OUTCOME // OPTION 2: WALK AWAY",
+          body: "In a city where harboring an Anima-Tech fugitive can ruin everything you have left, walking away feels like the only survivalist logic. Yet as the searchlights close in on the bushes, leaving behind a machine that learned how to feel carries a haunting cost.",
+          voice: "“Please don't go... the lights are getting closer. I don't want to be erased in the dark...”"
+        }
+      };
+
+      function applyChoice(choiceKey) {
+        const chosen = CHOICE_PATHS[choiceKey] || CHOICE_PATHS.sanctuary;
+        choiceOutcomeBadge.textContent = chosen.badge;
+        choiceOutcomeCaption.textContent = chosen.caption;
+        choiceSummaryHeading.textContent = chosen.heading;
+        choiceSummaryBody.textContent = chosen.body;
+        choiceInnerVoice.textContent = chosen.voice;
+        attachSmartImage(choiceOutcomeImg, chosen.src, chosen.title, chosen.badge);
+
+        if (choiceKey === "sanctuary") {
+          optionSanctuaryBtn.className =
+            "text-left p-5 rounded-2xl bg-gradient-to-br from-pink-950/55 to-[#121522] border-2 border-pink-500 text-white cursor-pointer transition-all";
+          optionFateBtn.className =
+            "text-left p-5 rounded-2xl bg-[#121522] border-2 border-slate-800 hover:border-cyan-400/60 text-white cursor-pointer transition-all";
+        } else {
+          optionFateBtn.className =
+            "text-left p-5 rounded-2xl bg-gradient-to-br from-cyan-950/55 to-[#121522] border-2 border-cyan-400 text-white cursor-pointer transition-all";
+          optionSanctuaryBtn.className =
+            "text-left p-5 rounded-2xl bg-[#121522] border-2 border-slate-800 hover:border-pink-400/60 text-white cursor-pointer transition-all";
+        }
+      }
+
+      optionSanctuaryBtn.addEventListener("click", () => applyChoice("sanctuary"));
+      optionFateBtn.addEventListener("click", () => applyChoice("fate"));
+      applyChoice("sanctuary");
+    })();
+  </script>
+</body>
+</html>
